@@ -39,7 +39,6 @@ return {
   },
 
   n = {
-    Q = "<nop>",
     ["<LocalLeader>C"] = { [["_C]], desc = "Change till NL w/o cut" },
     ["<LocalLeader>D"] = { [["_D]], desc = "Delete till NL w/o cut" },
     ["<LocalLeader>Y"] = { [["+Y]], desc = "Yank line to clipboard" },
