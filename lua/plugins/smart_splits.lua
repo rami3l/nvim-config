@@ -28,16 +28,17 @@ return {
           }
         end
 
-        local swap_split_up = swap_split_entry("up")
-        local swap_split_down = swap_split_entry("down")
-        local swap_split_left = swap_split_entry("left")
-        local swap_split_right = swap_split_entry("right")
+        local swap_up = swap_split_entry("up")
+        local swap_down = swap_split_entry("down")
+        local swap_left = swap_split_entry("left")
+        local swap_right = swap_split_entry("right")
 
-        n["<C-w>S"] = { desc = "Swap split" }
-        n["<CA-k>"], n["<C-w>Sk"] = swap_split_up, swap_split_up
-        n["<CA-j>"], n["<C-w>Sj"] = swap_split_down, swap_split_down
-        n["<CA-h>"], n["<C-w>Sh"] = swap_split_left, swap_split_left
-        n["<CA-l>"], n["<C-w>Sl"] = swap_split_right, swap_split_right
+        local prefix = "<C-w><C-s>"
+        n[prefix] = { desc = "Swap split" }
+        n["<CA-k>"], n[prefix .. "k"], n[prefix .. "<C-k>"] = swap_up, swap_up, swap_up
+        n["<CA-j>"], n[prefix .. "j"], n[prefix .. "<C-j>"] = swap_down, swap_down, swap_down
+        n["<CA-h>"], n[prefix .. "h"], n[prefix .. "<C-h>"] = swap_left, swap_left, swap_left
+        n["<CA-l>"], n[prefix .. "l"], n[prefix .. "<C-l>"] = swap_right, swap_right, swap_right
       end,
     },
   },
