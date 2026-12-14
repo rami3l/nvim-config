@@ -31,6 +31,7 @@ return {
               settings = {
                 -- https://rust-analyzer.github.io/book/configuration.html
                 ["rust-analyzer"] = {
+                  cachePriming = { enable = false },
                   check = { command = "clippy" },
                   completion = {
                     postfix = { enable = true },
