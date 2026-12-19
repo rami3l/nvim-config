@@ -23,7 +23,17 @@ return {
 
       if vim.fn.executable("jjui") == 1 then
         opts.mappings.n["<Leader>gm"] = {
-          function() require("astrocore").toggle_term_cmd { cmd = "jjui", direction = "float" } end,
+          function()
+            require("astrocore").toggle_term_cmd {
+              cmd = "jjui",
+              direction = "float",
+              on_exit = function(_, _, code)
+                if code ~= 0 then
+                  vim.notify("jjui exited with code " .. code, vim.log.levels.ERROR)
+                end
+              end,
+            }
+          end,
           desc = "JJUI dispatch",
         }
       end
